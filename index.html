@@ -149,12 +149,13 @@
         var $ = function (id) { return document.getElementById(id); };
         var read = function (id) { try { return JSON.parse($(id).textContent); } catch (e) { return null; } };
         var C = read("chapters-data") || [], M = read("meta-data") || {};
-        var A = [].slice.call(document.querySelectorAll("audio.x-aud"));
+        var SRC = [].slice.call(document.querySelectorAll("audio.x-aud")).map(function (a) { var s = a.getAttribute("src") || (a.querySelector("source") && a.querySelector("source").getAttribute("src")); a.removeAttribute("src"); a.preload = "none"; return s; });
+        var AU = document.createElement("audio"); AU.preload = "auto"; AU.setAttribute("playsinline", ""); document.body.appendChild(AU); AU.src = SRC[0];
         var ch = 0, si = -1, starts = [], playing = false, fbTimer = null, fbT = 0;
         var len = function (s) { return String(s || "").replace(/\s+/g, "").length || 1; };
         function cum(a) { var o = [0]; for (var i = 0; i < a.length; i++) o.push(o[i] + a[i]); return o; }
         function calcStarts(i) {
-          var s = C[i].sents, m = M[i] || M[String(i)] || [], dur = A[i] && isFinite(A[i].duration) ? A[i].duration : 0;
+          var s = C[i].sents, m = M[i] || M[String(i)] || [], dur = isFinite(AU.duration) ? AU.duration : 0;
           if (m.length === s.length) return m.map(function (x) { return x[0]; });
           var sc = cum(s.map(function (x) { return len(x[0]); })), st = sc[sc.length - 1];
           if (!m.length) { var d = dur || st * 0.12; return sc.slice(0, -1).map(function (c) { return (c / st) * d; }); }
@@ -218,7 +219,7 @@
           playing = v; $("play").textContent = v ? "⏸ ವಿರಾಮ" : "▶ ಕೇಳಿ";
           $("dev").classList.toggle("is-talk", v);
         }
-        function stopAll() { A.forEach(function (a) { a.pause(); }); clearInterval(fbTimer); fbTimer = null; }
+        function stopAll() { AU.pause(); clearInterval(fbTimer); fbTimer = null; }
         function fallback() {
           clearInterval(fbTimer); var end = starts.length ? starts[starts.length - 1] + 4 : 4;
           fbTimer = setInterval(function () {
@@ -227,26 +228,24 @@
           }, 250);
         }
         function play() {
-          var a = A[ch]; setPlaying(true); fbT = 0;
-          if (!a) return fallback();
-          var p = a.play(); if (p && p.catch) p.catch(function () { if (playing) fallback(); });
+          setPlaying(true); fbT = 0;
+          if (!SRC[ch]) return fallback();
+          var p = AU.play(); if (p && p.catch) p.catch(function () { setPlaying(false); });
         }
         function pause() { stopAll(); setPlaying(false); }
         function go(i, autoplay) {
-          stopAll(); if (A[ch]) A[ch].currentTime = 0;
-          ch = Math.max(0, Math.min(C.length - 1, i)); render();
-          if (autoplay) { if (A[ch]) A[ch].currentTime = 0; play(); } else setPlaying(false);
+          stopAll();
+          ch = Math.max(0, Math.min(C.length - 1, i)); AU.src = SRC[ch]; AU.load(); render();
+          if (autoplay) play(); else setPlaying(false);
         }
         function ended() { if (ch < C.length - 1) go(ch + 1, true); else { setPlaying(false); setSent(C[ch].sents.length - 1); } }
-        A.forEach(function (a, i) {
-          a.addEventListener("loadedmetadata", function () { if (i === ch) starts = calcStarts(ch); });
-          a.addEventListener("timeupdate", function () {
-            if (i !== ch) return; setSent(sentAt(a.currentTime));
-            if (a.duration) $("bar").style.width = (a.currentTime / a.duration) * 100 + "%";
-          });
-          a.addEventListener("ended", function () { if (i === ch) ended(); });
-          a.addEventListener("error", function () { if (i === ch && playing && !fbTimer) fallback(); });
+        AU.addEventListener("loadedmetadata", function () { starts = calcStarts(ch); });
+        AU.addEventListener("timeupdate", function () {
+          setSent(sentAt(AU.currentTime));
+          if (AU.duration) $("bar").style.width = (AU.currentTime / AU.duration) * 100 + "%";
         });
+        AU.addEventListener("ended", ended);
+        AU.addEventListener("error", function () { if (playing && !fbTimer) fallback(); });
         $("play").onclick = function () { playing ? pause() : play(); };
         $("prev").onclick = function () { go(ch - 1, playing); };
         $("next").onclick = function () { go(ch + 1, playing); };
