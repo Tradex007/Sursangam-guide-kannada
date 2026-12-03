@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="kn" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ಸುರಸಂಗಮ ಮಾರ್ಗದರ್ಶಿ · ದೇವ್ ಜೊತೆ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root{--x-bg:#140a16;--x-s1:#2a1530;--x-s2:#35203a;--x-grad:linear-gradient(135deg,#f7a21b,#e0287a);--x-ink:#fbeff6;--x-ink2:#c9b3c6}
+      html,body{background:var(--x-bg);color:var(--x-ink)}
+      .x-top{display:flex;align-items:center;gap:12px;padding-top:24px;flex-wrap:wrap}
+      .x-top img{width:48px;height:48px;border-radius:var(--r-s);object-fit:cover}
+      .x-top h1{font:var(--type-heading);margin:0;flex:1;min-width:200px}
+      .x-top h1 small{display:block;font:var(--type-small);color:var(--x-ink2)}
+      .x-top a{font:var(--type-small);color:var(--x-ink2);text-decoration:underline;min-height:var(--tap);display:inline-flex;align-items:center}
+      .x-chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:thin}
+      .x-chip{flex:none;font:var(--type-small);color:var(--x-ink);background:var(--x-s1);border:1px solid var(--x-s2);border-radius:var(--r-pill);padding:0 14px;min-height:var(--tap);cursor:pointer;white-space:nowrap}
+      .x-chip.is-on{background:var(--x-grad);border-color:transparent;color:#1a0a12;font-weight:var(--weight-medium)}
+      .x-stage{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:28px;align-items:start;padding:16px 0}
+      @media (max-width:720px){.x-stage{grid-template-columns:1fr}.x-phone{margin:0 auto}}
+      .x-phone{width:100%;max-width:330px;background:#0b050c;border:1px solid var(--x-s2);border-radius:40px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+      .x-screen{position:relative;background:var(--x-s1);border-radius:30px;min-height:520px;padding:44px 16px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+      .x-screen::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:22px;margin-left:-42px;background:#0b050c;border-radius:var(--r-pill)}
+      .x-apptitle{font:var(--type-label);color:var(--x-ink2);text-align:center;margin:0 0 4px}
+      .x-apptitle b{background:var(--x-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .x-el{font:var(--type-label);color:var(--x-ink);border-radius:var(--r-s);padding:12px 14px;transition:box-shadow var(--dur-quick) var(--ease-out),transform var(--dur-quick) var(--ease-out)}
+      .x-el.is-on{box-shadow:0 0 0 3px #f7a21b,0 0 24px rgba(247,162,27,.45);transform:scale(1.03)}
+      .x-k-heading{font:var(--type-heading);padding:4px 0}
+      .x-k-primary{background:var(--x-grad);color:#1a0a12;text-align:center;font-weight:var(--weight-bold);border-radius:var(--r-pill)}
+      .x-k-button{border:1px solid #6b4a70;text-align:center;border-radius:var(--r-pill)}
+      .x-k-chip,.x-k-chip-on{align-self:flex-start;border:1px solid #6b4a70;border-radius:var(--r-pill);padding:8px 14px;font:var(--type-small)}
+      .x-k-chip-on{background:#f7a21b;color:#1a0a12;border-color:#f7a21b}
+      .x-k-tabs{margin-top:auto;background:var(--x-s2);font:var(--type-caption);text-align:center;border-radius:var(--r-m)}
+      .x-k-note{background:var(--x-s2);color:var(--x-ink2);font:var(--type-small)}
+      .x-k-input{border:1px solid #6b4a70;color:var(--x-ink2);background:#1d0f21}
+      .x-k-slider::after,.x-k-toggle::after,.x-k-stepper::after{display:block;margin-top:8px}
+      .x-k-slider::after{content:"";height:6px;border-radius:3px;background:linear-gradient(90deg,#f7a21b 55%,var(--x-s2) 55%)}
+      .x-k-toggle,.x-k-stepper{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--x-s2)}
+      .x-k-toggle::after{content:"";flex:none;width:40px;height:22px;margin:0;border-radius:11px;background:var(--x-grad)}
+      .x-k-stepper::after{content:"−  +";flex:none;margin:0;font:var(--type-label);color:#f7a21b;white-space:pre}
+      .x-k-slider{background:var(--x-s2)}
+      .x-k-wa{background:#25d366;color:#08240f;text-align:center;font-weight:var(--weight-bold);border-radius:var(--r-pill)}
+      .x-ptr{position:absolute;left:0;top:0;font-size:30px;line-height:1;pointer-events:none;opacity:0;transition:transform .5s var(--ease-out),opacity var(--dur-quick);filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+      .x-ptr.is-on{opacity:1;animation:x-tap 1s ease-in-out infinite}
+      @keyframes x-tap{50%{margin-top:6px}}
+      .x-guide{display:flex;flex-direction:column;gap:16px}
+      .x-devrow{display:flex;align-items:flex-end;gap:16px}
+      .x-dev{width:150px;flex:none;transform-origin:50% 100%;animation:x-idle 3.2s ease-in-out infinite}
+      .x-dev img{width:100%;display:block}
+      .x-dev.is-talk{animation:x-talk .38s ease-in-out infinite alternate}
+      @keyframes x-idle{50%{transform:translateY(-6px)}}
+      @keyframes x-talk{from{transform:translateY(0) scale(1,1) rotate(-1deg)}to{transform:translateY(-4px) scale(1.02,.98) rotate(1deg)}}
+      .x-bubble{position:relative;flex:1;background:var(--x-s2);border-radius:var(--r-l);padding:16px 18px;margin-bottom:40px}
+      .x-bubble::after{content:"";position:absolute;left:-10px;bottom:24px;border:10px solid transparent;border-right-color:var(--x-s2);border-left:0}
+      .x-bubble h2{font:var(--type-caption);color:#f7a21b;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+      .x-sents{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+      .x-sents li{font:var(--type-body);color:var(--x-ink2);padding:6px 8px;border-radius:var(--r-s);transition:background var(--dur-quick),color var(--dur-quick)}
+      .x-sents li.is-on{color:var(--x-ink);background:rgba(247,162,27,.16);box-shadow:inset 3px 0 0 #f7a21b}
+      @media (max-width:520px){.x-dev{width:100px}.x-devrow{flex-direction:column;align-items:stretch}.x-dev{align-self:center}.x-bubble{margin:0}.x-bubble::after{left:50%;top:-10px;bottom:auto;border:10px solid transparent;border-bottom-color:var(--x-s2);border-top:0}}
+      .x-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .x-b{min-height:var(--tap);min-width:var(--tap);padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--x-s2);background:var(--x-s1);color:var(--x-ink);font:var(--type-label);cursor:pointer}
+      .x-b:disabled{opacity:.4;cursor:default}
+      .x-b--go,.x-wa{background:var(--x-grad);border-color:transparent;color:#1a0a12;font-weight:var(--weight-bold)}
+      .x-prog{flex:1;min-width:120px;height:6px;border-radius:3px;background:var(--x-s2);overflow:hidden}
+      .x-prog i{display:block;height:100%;width:0;background:var(--x-grad)}
+      .x-count{font:var(--type-small);color:var(--x-ink2)}
+      .x-bye{background:var(--x-s1);border:1px solid var(--x-s2);border-radius:var(--r-l);padding:20px;display:none}
+      .x-bye.is-on{display:block}
+      .x-bye h3{font:var(--type-heading);margin:0 0 6px}
+      .x-bye p{font:var(--type-body);color:var(--x-ink2);margin:0 0 14px}
+      .x-wa{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 20px;border-radius:var(--r-pill);text-decoration:none}
+      .x-foot{font:var(--type-small);color:var(--x-ink2);padding:24px 0 40px}
+      .x-foot a{color:var(--x-ink2);display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap)}
+      .x-chip.is-on,.x-k-primary,.x-b--go,.x-wa{background-color:#f07a2a;background-image:var(--x-grad)}
+      .x-apptitle b{color:#f7a21b;-webkit-background-clip:border-box;background-clip:border-box;background:none}
+      .x-sents li.is-on{background:#4a2a40}
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <main class="main">
+        <div class="x-top">
+          <img src="sursangam_logo.png" alt="ಸುರಸಂಗಮ ಲೋಗೋ" />
+          <h1>ಸುರಸಂಗಮ ಮಾರ್ಗದರ್ಶಿ<small>ದೇವ್ ಜೊತೆ ಕನ್ನಡದಲ್ಲಿ ಆ್ಯಪ್ ಕಲಿಯಿರಿ</small></h1>
+          <a href="https://tradex007.github.io/sursangam-guide/" target="_blank" rel="noopener">Hindi version</a>
+        </div>
+        <nav class="x-chips" id="chips" aria-label="ಅಧ್ಯಾಯಗಳು"></nav>
+        <div class="x-stage">
+          <div class="x-phone">
+            <div class="x-screen" id="screen" aria-live="polite"></div>
+          </div>
+          <div class="x-guide">
+            <div class="x-devrow">
+              <div class="x-dev" id="dev"><img src="dev_character.png" alt="ದೇವ್, ಮಾರ್ಗದರ್ಶಿ" /></div>
+              <div class="x-bubble">
+                <h2 id="ctitle"></h2>
+                <ol class="x-sents" id="sents"></ol>
+              </div>
+            </div>
+            <div class="x-ctrl">
+              <button class="x-b" id="prev" type="button" aria-label="ಹಿಂದಿನ ಅಧ್ಯಾಯ">⏮ ಹಿಂದೆ</button>
+              <button class="x-b x-b--go" id="play" type="button">▶ ಕೇಳಿ</button>
+              <button class="x-b" id="next" type="button" aria-label="ಮುಂದಿನ ಅಧ್ಯಾಯ">ಮುಂದೆ ⏭</button>
+              <div class="x-prog"><i id="bar"></i></div>
+              <span class="x-count" id="count"></span>
+            </div>
+            <div class="x-bye" id="bye">
+              <h3>ಧನ್ಯವಾದಗಳು! 🙏</h3>
+              <p>ಸುರಸಂಗಮ ಇನ್ನೂ ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿದೆ. ನಿಮ್ಮ ಸಲಹೆಗಳು ನಮಗೆ ಬಹಳ ಮುಖ್ಯ.</p>
+              <a class="x-wa" href="https://wa.me/919019088160" target="_blank" rel="noopener">ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಸಲಹೆ ಕಳುಹಿಸಿ</a>
+            </div>
+          </div>
+        </div>
+        <p class="x-foot">ಆಡಿಯೋ ನೀವು ▶ ಒತ್ತಿದಾಗ ಮಾತ್ರ ಶುರುವಾಗುತ್ತದೆ. · <a href="https://tradex007.github.io/sursangam-guide/" target="_blank" rel="noopener">Hindi version</a></p>
+      </main>
+    </div>
+    <div hidden>
+      <audio class="x-aud" preload="none" src="kn_00.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_01.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_02.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_03.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_04.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_05.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_06.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_07.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_08.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_09.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_10.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_11.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_12.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_13.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_14.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_15.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_16.mp3"></audio>
+      <audio class="x-aud" preload="none" src="kn_17.mp3"></audio>
+    </div>
+    <script type="application/json" id="chapters-data">[{"title": "ಸ್ವಾಗತ", "screen": [{"id": "lang", "label": "EN | ಕನ್ನಡ", "kind": "chip"}, {"id": "start", "label": "🎤 ಹಾಡಲು ಪ್ರಾರಂಭಿಸಿ", "kind": "primary"}, {"id": "tabs", "label": "ಮುಖಪುಟ · ಫೀಡ್ · ಹಾಡು · ಜೋಡಿ ಗಾಯನ · ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು · ಅಂತ್ಯಾಕ್ಷರಿ", "kind": "tabs"}], "sents": [["ನಮಸ್ಕಾರ! ನಾನು ದೇವ್.", null], ["ಇಂದು ನಾನು ನಿಮಗೆ ಸುರಸಂಗಮ ಆ್ಯಪ್ ಬಳಸುವುದನ್ನು ಕಲಿಸುತ್ತೇನೆ.", null], ["ಮೇಲೆ ಇರುವ ಕನ್ನಡ ಬಟನ್ ಒತ್ತಿದರೆ, ಇಡೀ ಆ್ಯಪ್ ಕನ್ನಡದಲ್ಲಿ ಕಾಣುತ್ತದೆ.", "lang"], ["ಹಾಡಲು ಪ್ರಾರಂಭಿಸಿ ಬಟನ್‌ನಿಂದ ನಿಮ್ಮ ಹಾಡು ಶುರುವಾಗುತ್ತದೆ.", "start"], ["ಕೆಳಗಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಖಪುಟ, ಫೀಡ್, ಹಾಡು, ಜೋಡಿ ಗಾಯನ, ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಮತ್ತು ಅಂತ್ಯಾಕ್ಷರಿ ಇವೆ.", "tabs"], ["ಬನ್ನಿ, ಶುರು ಮಾಡೋಣ!", null]]}, {"title": "ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ", "screen": [{"id": "inst", "label": "⬇ ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ", "kind": "button"}, {"id": "ios", "label": "📲 ಹಂಚಿಕೊಳ್ಳಿ ಒತ್ತಿ → ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", "kind": "note"}], "sents": [["ಮೊದಲು ಆ್ಯಪ್ ಅನ್ನು ನಿಮ್ಮ ಫೋನ್‌ಗೆ ಸೇರಿಸಿ.", null], ["ಮುಖಪುಟದಲ್ಲಿ ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ ಬಟನ್ ಒತ್ತಿ.", "inst"], ["ಐಫೋನ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ ಒತ್ತಿ, ನಂತರ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ ಆರಿಸಿ.", "ios"], ["ಈಗ ಸುರಸಂಗಮ ನಿಜವಾದ ಆ್ಯಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ.", null]]}, {"title": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್", "screen": [{"id": "who", "label": "ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ?", "kind": "heading"}, {"id": "photo", "label": "📷 ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ", "kind": "button"}, {"id": "toon", "label": "ಅಥವಾ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ  🧑‍🎤 🦁 🐯 🦚 🐘", "kind": "chip"}, {"id": "pin", "label": "PIN (ಐಚ್ಛಿಕ, 4 ಅಂಕಿ)", "kind": "input"}, {"id": "save", "label": "✓ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ", "kind": "primary"}], "sents": [["ಮೇಲಿನ ಮೂಲೆಯಲ್ಲಿರುವ ಪ್ರೊಫೈಲ್ ಐಕಾನ್ ಒತ್ತಿ. ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ ಎಂಬ ಪರದೆ ತೆರೆಯುತ್ತದೆ.", "who"], ["ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ ಒತ್ತಿ ನಿಮ್ಮ ಫೋಟೋ ಹಾಕಿ.", "photo"], ["ಅಥವಾ ಒಂದು ಮಜಾದ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ.", "toon"], ["ಬೇಕಿದ್ದರೆ ನಾಲ್ಕು ಅಂಕಿಯ ಪಿನ್ ಇಡಿ.", "pin"], ["ಕೊನೆಗೆ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ ಒತ್ತಿ. ಇಡೀ ಕುಟುಂಬ ಒಂದೇ ಫೋನ್‌ನಲ್ಲಿ ತಮ್ಮ ತಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಹಾಡಬಹುದು.", "save"]]}, {"title": "ಹಾಡನ್ನು ಆರಿಸಿ", "screen": [{"id": "file", "label": "ನನ್ನ ಹಾಡಿನ ಫೈಲ್", "kind": "chip"}, {"id": "yt", "label": "YouTube ಕರೋಕೆ", "kind": "chip-on"}, {"id": "find", "label": "ಕರೋಕೆ ಹುಡುಕಿ", "kind": "button"}, {"id": "link", "label": "YouTube ಲಿಂಕ್ ಅಂಟಿಸಿ", "kind": "input"}, {"id": "load", "label": "ತೆರೆಯಿರಿ", "kind": "primary"}], "sents": [["ಹಾಡನ್ನು ಎರಡು ರೀತಿಯಲ್ಲಿ ತರಬಹುದು. ನಿಮ್ಮ ಫೋನಿನ ಹಾಡಿನ ಫೈಲ್ ಆರಿಸಿ.", "file"], ["ಅಥವಾ YouTube ಕರೋಕೆ ಆರಿಸಿ.", "yt"], ["ಕರೋಕೆ ಹುಡುಕಿ ಒತ್ತಿ, ನಿಮಗೆ ಇಷ್ಟವಾದ ಕರೋಕೆ ವೀಡಿಯೋ ಹುಡುಕಿ.", "find"], ["ಅದರ ಲಿಂಕ್ ನಕಲಿಸಿ ಇಲ್ಲಿ ಅಂಟಿಸಿ.", "link"], ["ನಂತರ ತೆರೆಯಿರಿ ಒತ್ತಿ. ವೀಡಿಯೋ ಪ್ಲೇ ಆಗದಿದ್ದರೆ ಬೇರೆ ಕರೋಕೆ ಆವೃತ್ತಿ ಪ್ರಯತ್ನಿಸಿ.", "load"]]}, {"title": "ಗಾಯನ ತೆಗೆಯಿರಿ, ಶ್ರುತಿ ಮತ್ತು ವೇಗ", "screen": [{"id": "kara", "label": "ಕರೋಕೆ ಮೋಡ್ (ಹಾಡಿನ ಧ್ವನಿ ಕಡಿಮೆ)", "kind": "toggle"}, {"id": "ai", "label": "✨ AI ಗಾಯನ ತೆಗೆಯುವಿಕೆ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟ)", "kind": "primary"}, {"id": "aidl", "label": "⬇ ಕರಾಒಕೆ ಟ್ರ್ಯಾಕ್ ಉಳಿಸಿ", "kind": "button"}, {"id": "key", "label": "ಶ್ರುತಿ  −  0  +", "kind": "stepper"}, {"id": "speed", "label": "ಅಭ್ಯಾಸದ ವೇಗ  0.75×  0.9×  1×", "kind": "chip"}], "sents": [["ಹಾಡಿನಲ್ಲಿ ಗಾಯಕರ ಧ್ವನಿ ಇದ್ದರೆ, ಕರೋಕೆ ಮೋಡ್ ಆನ್ ಮಾಡಿ.", "kara"], ["ಇನ್ನೂ ಉತ್ತಮ ಬೇಕಿದ್ದರೆ ಎಐ ಗಾಯನ ತೆಗೆಯುವಿಕೆ ಒತ್ತಿ. ಇದು ಗಾಯಕರ ಧ್ವನಿಯನ್ನು ಮಾತ್ರ ತೆಗೆದು ಎಲ್ಲಾ ವಾದ್ಯಗಳನ್ನು ಉಳಿಸುತ್ತದೆ.", "ai"], ["ಮೊದಲ ಬಾರಿ ನೂರ ಅರವತ್ತಾರು ಎಂಬಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ, ಆದ್ದರಿಂದ ವೈಫೈ ಬಳಸಿ.", "ai"], ["ಕರಾಒಕೆ ಟ್ರ್ಯಾಕ್ ಉಳಿಸಿ ಒತ್ತಿ ಸಂಗೀತವನ್ನು ಫೋನಿಗೆ ಉಳಿಸಿಕೊಳ್ಳಿ.", "aidl"], ["ಶ್ರುತಿ ಬಟನ್‌ಗಳಿಂದ ಹಾಡಿನ ಶ್ರುತಿ ಏರಿಸಿ ಅಥವಾ ಇಳಿಸಿ.", "key"], ["ಅಭ್ಯಾಸಕ್ಕಾಗಿ ವೇಗವನ್ನು ನಿಧಾನ ಮಾಡಿ.", "speed"]]}, {"title": "ಸಾಹಿತ್ಯ", "screen": [{"id": "lyr", "label": "ಸಾಹಿತ್ಯ ಅಂಟಿಸಿ: ಸಾಲಿಗೊಂದು…", "kind": "input"}, {"id": "sync", "label": "👆 ಹೊಂದಿಸಲು ತಟ್ಟಿ", "kind": "primary"}, {"id": "loop", "label": "ಈ ಸಾಲನ್ನು ಪುನರಾವರ್ತಿಸಿ", "kind": "button"}], "sents": [["ಸಾಹಿತ್ಯ ಹಾಕುವುದು ಕಡ್ಡಾಯವಲ್ಲ. ಬೇಕಿದ್ದರೆ ಇಲ್ಲಿ ಅಂಟಿಸಿ.", "lyr"], ["ಹಾಡು ನುಡಿಯುವಾಗ ಹೊಂದಿಸಲು ತಟ್ಟಿ ಒತ್ತಿ, ಪ್ರತಿ ಸಾಲನ್ನು ಹಾಡಿನೊಂದಿಗೆ ಜೋಡಿಸಿ.", "sync"], ["ಕಷ್ಟದ ಸಾಲನ್ನು ತಟ್ಟಿ, ಈ ಸಾಲನ್ನು ಪುನರಾವರ್ತಿಸಿ ಒತ್ತಿದರೆ ಅದು ಮತ್ತೆ ಮತ್ತೆ ನುಡಿಯುತ್ತದೆ.", "loop"]]}, {"title": "ರೆಕಾರ್ಡ್ ಮಾಡಿ", "screen": [{"id": "rec", "label": "● ರೆಕಾರ್ಡ್", "kind": "primary"}, {"id": "stop", "label": "■ ನಿಲ್ಲಿಸಿ", "kind": "button"}, {"id": "hph", "label": "🎧 ನಾನು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿದ್ದೇನೆ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟದ ಧ್ವನಿ)", "kind": "toggle"}, {"id": "lane", "label": "ಶ್ರುತಿ ರೇಖೆ ತೋರಿಸಿ", "kind": "toggle"}], "sents": [["ಈಗ ರೆಕಾರ್ಡ್ ಒತ್ತಿ. ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ತಾನಾಗಿಯೇ ಆನ್ ಆಗುತ್ತವೆ.", "rec"], ["ಹೆಡ್‌ಫೋನ್ ಇಲ್ಲದಿದ್ದರೆ ಹಾಡನ್ನು ಫೋನ್ ಸ್ಪೀಕರ್‌ನಲ್ಲಿ ಪ್ಲೇ ಮಾಡಿ, ಆಗ ಸಂಗೀತವೂ ರೆಕಾರ್ಡ್ ಆಗುತ್ತದೆ.", null], ["ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ನಾನು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿದ್ದೇನೆ ಆನ್ ಮಾಡಿ. ನಿಮ್ಮ ಧ್ವನಿ ಸ್ಟುಡಿಯೋದಂತೆ ಸ್ಪಷ್ಟವಾಗಿರುತ್ತದೆ.", "hph"], ["ಹಾಡುವಾಗ ಶ್ರುತಿ ರೇಖೆ ನಿಮ್ಮ ಸ್ವರವನ್ನು ತೋರಿಸುತ್ತದೆ.", "lane"], ["ಮುಗಿದ ಮೇಲೆ ನಿಲ್ಲಿಸಿ ಒತ್ತಿ.", "stop"]]}, {"title": "ವೇದಿಕೆ ಮತ್ತು ನೋಟ", "screen": [{"id": "stage", "label": "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ: ಸಂಗೀತ ವೇದಿಕೆ · ದೇವಾಲಯದ ದೀಪಗಳು · ನಕ್ಷತ್ರದ ರಾತ್ರಿ", "kind": "chip"}, {"id": "beat", "label": "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ", "kind": "toggle"}, {"id": "look", "label": "ನೋಟ: ಸೌಂದರ್ಯ · ಪ್ರಕಾಶ · ಬಣ್ಣದ ಛಾಯೆ", "kind": "slider"}, {"id": "audio", "label": "ಆಡಿಯೋ ಮಾತ್ರ (ದೃಶ್ಯ ಪರಿಣಾಮ, ಕ್ಯಾಮೆರಾ ಇಲ್ಲ)", "kind": "toggle"}, {"id": "title", "label": "ಶೀರ್ಷಿಕೆ ಕಾರ್ಡ್", "kind": "toggle"}], "sents": [["ವೇದಿಕೆ ಹಿನ್ನೆಲೆ ನಿಮ್ಮನ್ನು ಕ್ಯಾಮೆರಾದಿಂದ ಬೇರ್ಪಡಿಸಿ ಸುಂದರ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ.", "stage"], ["ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ ಆನ್ ಮಾಡಿದರೆ ವೇದಿಕೆ ಸಂಗೀತದ ತಾಳಕ್ಕೆ ಕುಣಿಯುತ್ತದೆ.", "beat"], ["ನೋಟದಲ್ಲಿ ಸೌಂದರ್ಯ, ಪ್ರಕಾಶ ಮತ್ತು ಬಣ್ಣದ ಛಾಯೆ ಸೇರಿಸಿ. ಇದು ನಿಮ್ಮ ಕ್ಯಾಮೆರಾಗೆ ಮಾತ್ರ, ಸಾಹಿತ್ಯಕ್ಕೆ ಅಲ್ಲ.", "look"], ["ಕ್ಯಾಮೆರಾ ಬೇಡವಾದರೆ ಆಡಿಯೋ ಮಾತ್ರ ಆರಿಸಿ.", "audio"], ["ಶೀರ್ಷಿಕೆ ಕಾರ್ಡ್ ವೀಡಿಯೋಗೆ ಮೂರು ಸೆಕೆಂಡ್ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಎರಡು ಸೆಕೆಂಡ್ ಸಮಾಪನ ಸೇರಿಸುತ್ತದೆ.", "title"]]}, {"title": "ಮೈಕ್ ಮತ್ತು ಧ್ವನಿ ಪರಿಣಾಮಗಳು", "screen": [{"id": "fx", "label": "ಧ್ವನಿ ಪರಿಣಾಮಗಳು: ಪ್ರತಿಧ್ವನಿ · ಅನುರಣನ", "kind": "slider"}, {"id": "micv", "label": "ಮೈಕ್ ಧ್ವನಿಮಟ್ಟ", "kind": "slider"}, {"id": "mon", "label": "ನನ್ನ ಧ್ವನಿ ಕೇಳಿಸಲಿ (ಹೆಡ್‌ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ)", "kind": "toggle"}, {"id": "vs", "label": "ಧ್ವನಿ ಸಮಯ (ms)", "kind": "slider"}], "sents": [["ಹಾಡುವಾಗಲೇ ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ಅನುರಣನ ಬದಲಿಸಬಹುದು.", "fx"], ["ಮೈಕ್ ಧ್ವನಿಮಟ್ಟದಿಂದ ನಿಮ್ಮ ಧ್ವನಿ ಜೋರು ಅಥವಾ ಮೆಲ್ಲಗೆ ಮಾಡಿ.", "micv"], ["ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ನನ್ನ ಧ್ವನಿ ಕೇಳಿಸಲಿ ಆನ್ ಮಾಡಿ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ನೀವೇ ಕೇಳಿ.", "mon"], ["ಧ್ವನಿ ಸಮಯದಿಂದ ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತದ ತಾಳಮೇಳ ಸರಿಪಡಿಸಿ.", "vs"], ["ಶಬ್ದದ ಕೋಣೆಯಲ್ಲಿ ಮಾತ್ರ ಶಬ್ದ ಕಡಿತ ಆನ್ ಮಾಡಿ.", null]]}, {"title": "ಸ್ಟುಡಿಯೋ", "screen": [{"id": "studio", "label": "🎬 ಸ್ಟುಡಿಯೋ", "kind": "button"}, {"id": "best", "label": "✨ ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಉತ್ತಮ ಧ್ವನಿ", "kind": "primary"}, {"id": "tune", "label": "ಆಟೋ-ಟ್ಯೂನ್ · ತೀವ್ರತೆ", "kind": "slider"}, {"id": "fmt", "label": "9:16 Reels / Status · 1:1 · 16:9 YouTube", "kind": "chip"}, {"id": "apply", "label": "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ", "kind": "primary"}], "sents": [["ರೆಕಾರ್ಡಿಂಗ್ ಆದ ಮೇಲೆ ಸ್ಟುಡಿಯೋ ತೆರೆಯಿರಿ.", "studio"], ["ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಉತ್ತಮ ಧ್ವನಿ ಒತ್ತಿದ ತಕ್ಷಣ ನಿಮ್ಮ ಧ್ವನಿ ಸುಂದರವಾಗುತ್ತದೆ.", "best"], ["ಆಟೋ ಟ್ಯೂನ್ ತಪ್ಪಿದ ಸ್ವರಗಳನ್ನು ಸರಿಯಾದ ಸ್ವರಕ್ಕೆ ಎಳೆಯುತ್ತದೆ.", "tune"], ["ರೀಲ್ಸ್, ಸ್ಟೇಟಸ್ ಅಥವಾ ಯೂಟ್ಯೂಬ್‌ಗೆ ತಕ್ಕ ಆಕಾರ ಆರಿಸಿ.", "fmt"], ["ಕೊನೆಗೆ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ ಒತ್ತಿ.", "apply"]]}, {"title": "ಸ್ಟುಡಿಯೋ: ಧ್ವನಿಯ ಸೂಕ್ಷ್ಮತೆಗಳು", "screen": [{"id": "semi", "label": "ಸ್ವರ / ಶ್ರುತಿ · ಅರ್ಧಸ್ವರಗಳು", "kind": "slider"}, {"id": "dbl", "label": "ಡಬ್ಲರ್ (ಪೂರ್ಣ ಧ್ವನಿ)", "kind": "slider"}, {"id": "tone", "label": "ಧ್ವನಿಗುಣ: ಸಹಜ · ಬೆಚ್ಚಗೆ · ಪ್ರಖರ · ಸ್ಟುಡಿಯೋ · ಹಳೆಯ ಸಿನಿಮಾ", "kind": "chip"}, {"id": "clean", "label": "ಸ್ವಚ್ಛಗೊಳಿಸಿ: ಸೀಳು/ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದುಹಾಕಿ · ಹೊಳಪು", "kind": "toggle"}, {"id": "mix", "label": "✨ ಆಟೋ ಮಿಕ್ಸ್ (ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತ ಸಮತೋಲನ)", "kind": "toggle"}], "sents": [["ಸ್ವರ ಶ್ರುತಿಯಿಂದ ಇಡೀ ಧ್ವನಿಯನ್ನು ಅರ್ಧಸ್ವರಗಳಲ್ಲಿ ಏರಿಸಿ ಇಳಿಸಿ.", "semi"], ["ಡಬ್ಲರ್ ಧ್ವನಿಯನ್ನು ತುಂಬು ತುಂಬಾಗಿ ಮಾಡುತ್ತದೆ.", "dbl"], ["ಧ್ವನಿಗುಣದಲ್ಲಿ ಸಹಜ, ಬೆಚ್ಚಗೆ, ಪ್ರಖರ, ಸ್ಟುಡಿಯೋ ಅಥವಾ ಹಳೆಯ ಸಿನಿಮಾ ಆರಿಸಿ.", "tone"], ["ಸ್ವಚ್ಛಗೊಳಿಸಿ ವಿಭಾಗದಲ್ಲಿ ಸೀಳು ಮತ್ತು ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದು, ಹೊಳಪು ಸೇರಿಸಿ.", "clean"], ["ಆಟೋ ಮಿಕ್ಸ್ ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತವನ್ನು ಸಮತೋಲನ ಮಾಡುತ್ತದೆ.", "mix"]]}, {"title": "ಪೋಸ್ಟ್ ಮತ್ತು ಹಂಚಿಕೆ", "screen": [{"id": "post", "label": "🌐 SurSangam ಗೆ ಪೋಸ್ಟ್ ಮಾಡಿ", "kind": "primary"}, {"id": "who", "label": "ಯಾರು ನೋಡಬಹುದು?", "kind": "input"}, {"id": "save", "label": "⬇ ಉಳಿಸಿ", "kind": "button"}, {"id": "wa", "label": "WhatsApp", "kind": "wa"}, {"id": "again", "label": "↺ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ", "kind": "button"}], "sents": [["ನಿಮ್ಮ ಹಾಡನ್ನು ಸುರಸಂಗಮಕ್ಕೆ ಪೋಸ್ಟ್ ಮಾಡಿ.", "post"], ["ಯಾರು ನೋಡಬಹುದು ಎಂದು ಆರಿಸಿ: ಎಲ್ಲರೂ, ಸ್ನೇಹಿತರು ಮಾತ್ರ, ಅಥವಾ ನೀವು ಮಾತ್ರ.", "who"], ["ಉಳಿಸಿ ಒತ್ತಿ ವೀಡಿಯೋವನ್ನು ಫೋನಿಗೆ ಉಳಿಸಿ.", "save"], ["ಅಥವಾ ನೇರವಾಗಿ ವಾಟ್ಸಾಪ್‌ಗೆ ಕಳುಹಿಸಿ.", "wa"], ["ಇಷ್ಟವಾಗದಿದ್ದರೆ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ.", "again"]]}, {"title": "ಫೀಡ್, ಸ್ನೇಹಿತರು ಮತ್ತು ಪ್ರೊಫೈಲ್", "screen": [{"id": "google", "label": "Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ", "kind": "primary"}, {"id": "magic", "label": "ಲಿಂಕ್ ಇಮೇಲ್ ಮಾಡಿ", "kind": "button"}, {"id": "fr", "label": "👥 ಸ್ನೇಹಿತರು", "kind": "button"}, {"id": "me", "label": "⚙ ನನ್ನ ಪ್ರೊಫೈಲ್", "kind": "button"}, {"id": "more", "label": "ಇನ್ನಷ್ಟು ತೋರಿಸಿ", "kind": "button"}], "sents": [["ಗೂಗಲ್ ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ ಒತ್ತಿ ಸೈನ್ ಇನ್ ಮಾಡಿ.", "google"], ["ಅಥವಾ ಇಮೇಲ್ ಹಾಕಿ, ಲಿಂಕ್ ಇಮೇಲ್ ಮಾಡಿ ಒತ್ತಿ.", "magic"], ["ಸ್ನೇಹಿತರು ವಿಭಾಗದಲ್ಲಿ ಗಾಯಕರನ್ನು ಹುಡುಕಿ, ವಿನಂತಿ ಕಳುಹಿಸಿ ಮತ್ತು ಸ್ವೀಕರಿಸಿ.", "fr"], ["ನನ್ನ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಹೆಸರು, ನಿಮ್ಮ ಬಗ್ಗೆ ಬರೆಯಿರಿ, ಯಾರು ನೋಡಬಹುದು ಎಂದೂ ಆರಿಸಿ.", "me"], ["ಫೀಡ್‌ನಲ್ಲಿ ಎಲ್ಲರ ಹಾಡುಗಳಿಗೆ ಲೈಕ್ ಮತ್ತು ಕಾಮೆಂಟ್ ಮಾಡಿ, ಇನ್ನಷ್ಟು ತೋರಿಸಿ ಒತ್ತಿ ಇನ್ನೂ ನೋಡಿ.", "more"]]}, {"title": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು", "screen": [{"id": "tab", "label": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು", "kind": "tabs"}, {"id": "head", "label": "ಈ ಅವಧಿಯ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು", "kind": "heading"}, {"id": "hint", "label": "ಇವು ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ, ಟ್ಯಾಬ್ ಮುಚ್ಚುವ ಮೊದಲು ಇಷ್ಟವಾದವನ್ನು ಉಳಿಸಿ.", "kind": "note"}], "sents": [["ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಟ್ಯಾಬ್ ಒತ್ತಿ.", "tab"], ["ಇಲ್ಲಿ ಈ ಅವಧಿಯ ನಿಮ್ಮ ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಸಿಗುತ್ತವೆ.", "head"], ["ಇವು ತಾತ್ಕಾಲಿಕ ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ, ಹಾಗಾಗಿ ಟ್ಯಾಬ್ ಮುಚ್ಚುವ ಮೊದಲು ಉಳಿಸಿ ಅಥವಾ ಪೋಸ್ಟ್ ಮಾಡಿ.", "hint"]]}, {"title": "ಜೋಡಿ ಗಾಯನ", "screen": [{"id": "side", "label": "ಅಕ್ಕಪಕ್ಕ", "kind": "chip-on"}, {"id": "stack", "label": "ಮೇಲೆ ಮತ್ತು ಕೆಳಗೆ", "kind": "chip"}, {"id": "a", "label": "ಭಾಗ A, ಜೋಡಿ ಗಾಯನ ಶುರುಮಾಡಿ", "kind": "primary"}, {"id": "b", "label": "ಭಾಗ B, ಜೋಡಿ ಗಾಯನಕ್ಕೆ ಸೇರಿ", "kind": "button"}, {"id": "align", "label": "ಹೊಂದಿಸಿ (ms)", "kind": "slider"}], "sents": [["ಸ್ನೇಹಿತರ ಜೊತೆ ಹಾಡಬೇಕೇ? ಜೋಡಿ ಗಾಯನ ತೆರೆಯಿರಿ.", null], ["ಪರದೆಯನ್ನು ಅಕ್ಕಪಕ್ಕ ಅಥವಾ ಮೇಲೆ ಮತ್ತು ಕೆಳಗೆ ಹಂಚಬಹುದು.", "side"], ["ಮೊದಲನೆಯವರು ಭಾಗ ಎ, ಜೋಡಿ ಗಾಯನ ಶುರುಮಾಡಿ ಒತ್ತಿ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಾರೆ.", "a"], ["ಎರಡನೆಯವರು ಆ ವೀಡಿಯೋ ತೆರೆದು, ಭಾಗ ಬಿ, ಜೋಡಿ ಗಾಯನಕ್ಕೆ ಸೇರಿ ಒತ್ತಿ ಹಾಡುತ್ತಾರೆ.", "b"], ["ಸಮಯ ಸರಿ ಇಲ್ಲದಿದ್ದರೆ ಹೊಂದಿಸಿ ಸ್ಲೈಡರ್ ಬಳಸಿ.", "align"]]}, {"title": "ಅಂತ್ಯಾಕ್ಷರಿ", "screen": [{"id": "teams", "label": "ತಂಡಗಳು  2  3  4", "kind": "chip"}, {"id": "timer", "label": "ಸರದಿಯ ಸಮಯ  30  45  60", "kind": "chip"}, {"id": "set", "label": "ಅಕ್ಷರಗಳ ಗುಂಪು: English A–Z · ಕನ್ನಡ · हिन्दी", "kind": "chip"}, {"id": "spin", "label": "🎲 ತಿರುಗಿಸಿ", "kind": "primary"}, {"id": "sang", "label": "ಹಾಡಿದರು ✓", "kind": "button"}, {"id": "miss", "label": "ಬಿಟ್ಟರು / ತಪ್ಪಿತು ✗", "kind": "button"}], "sents": [["ಈಗ ನನ್ನ ಮೆಚ್ಚಿನದು, ಅಂತ್ಯಾಕ್ಷರಿ! ಎರಡು, ಮೂರು ಅಥವಾ ನಾಲ್ಕು ತಂಡಗಳನ್ನು ಮಾಡಿ.", "teams"], ["ಸರದಿಯ ಸಮಯ ಮೂವತ್ತು, ನಲವತ್ತೈದು ಅಥವಾ ಅರವತ್ತು ಸೆಕೆಂಡ್ ಇಡಿ.", "timer"], ["ಅಕ್ಷರಗಳನ್ನು ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಆರಿಸಿ.", "set"], ["ತಿರುಗಿಸಿ ಒತ್ತಿ, ಬಂದ ಅಕ್ಷರದಿಂದ ಹಾಡು ಹಾಡಿ.", "spin"], ["ಹಾಡಿದರೆ ಹಾಡಿದರು ಒತ್ತಿ.", "sang"], ["ಇಲ್ಲದಿದ್ದರೆ ಬಿಟ್ಟರು ಒತ್ತಿ. ಪ್ರತಿ ಐದನೇ ಸರದಿಯಲ್ಲಿ ಅಚ್ಚರಿಯ ಸುತ್ತು ಬರುತ್ತದೆ!", "miss"]]}, {"title": "ನಿರ್ವಾಹಕ ಫಲಕ", "screen": [{"id": "open", "label": "🛠 ನಿರ್ವಾಹಕ ಫಲಕ", "kind": "button"}, {"id": "feat", "label": "ವೈಶಿಷ್ಟ್ಯಗಳು: YouTube ಕರೋಕೆ · AI ಗಾಯನ ತೆಗೆಯುವಿಕೆ · ಜೋಡಿ ಗಾಯನ · ಅಂತ್ಯಾಕ್ಷರಿ", "kind": "toggle"}, {"id": "max", "label": "ಗರಿಷ್ಠ ರೆಕಾರ್ಡಿಂಗ್ ಅವಧಿ  ∞ · 3 · 5 · 10 ನಿಮಿಷ", "kind": "chip"}, {"id": "exp", "label": "⬇ ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್", "kind": "button"}, {"id": "imp", "label": "⬆ ಬ್ಯಾಕಪ್ ಆಮದು", "kind": "button"}], "sents": [["ಆ್ಯಪ್ ನಡೆಸುವವರಿಗೆ ನಿರ್ವಾಹಕ ಫಲಕ ಇದೆ, ಅದು ಪಿನ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ.", "open"], ["ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಬಹುದು.", "feat"], ["ಗರಿಷ್ಠ ರೆಕಾರ್ಡಿಂಗ್ ಅವಧಿ ಮೂರು, ಐದು ಅಥವಾ ಹತ್ತು ನಿಮಿಷ ಇಡಬಹುದು.", "max"], ["ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಬೇಕಾದಾಗ ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ.", "exp"], ["ಈಗ ಈ ಫಲಕ ಈ ಫೋನ್ ಅನ್ನು ಮಾತ್ರ ನಿರ್ವಹಿಸುತ್ತದೆ.", null]]}, {"title": "ವಿದಾಯ", "screen": [{"id": "build", "label": "🚧 ಸುರಸಂಗಮ ಇನ್ನೂ ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿದೆ", "kind": "note"}, {"id": "sug", "label": "💬 ಸಲಹೆ ಕಳುಹಿಸಿ (WhatsApp)", "kind": "wa"}, {"id": "openapp", "label": "🎤 ಸುರಸಂಗಮ ತೆರೆಯಿರಿ", "kind": "primary"}], "sents": [["ಇಷ್ಟೇ! ಒಂದು ಮುಖ್ಯ ವಿಷಯ, ಸುರಸಂಗಮ ಇನ್ನೂ ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿದೆ, ಅದರ ವೈಶಿಷ್ಟ್ಯಗಳು ದಿನದಿನಕ್ಕೆ ಉತ್ತಮವಾಗುತ್ತಿವೆ.", "build"], ["ಆದ್ದರಿಂದ ನಮಗೆ ನಿಮ್ಮ ಅಮೂಲ್ಯ ಸಲಹೆಗಳು ಬೇಕು. ಏನು ಇಷ್ಟವಾಯಿತು, ಏನು ಕಷ್ಟವಾಯಿತು, ಯಾವ ಹೊಸ ವೈಶಿಷ್ಟ್ಯ ಬೇಕು, ಖಂಡಿತ ತಿಳಿಸಿ.", "sug"], ["ಸಲಹೆ ಕಳುಹಿಸಿ ಬಟನ್ ಒತ್ತಿ.", "sug"], ["ಈಗ ಸುರಸಂಗಮ ತೆರೆಯಿರಿ, ನಿಮ್ಮ ಮೊದಲ ಹಾಡು ಹಾಡಿ, ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರನ್ನೂ ಕರೆಯಿರಿ. ಧನ್ಯವಾದಗಳು!", "openapp"]]}]</script>
+    <script type="application/json" id="meta-data">{"0": [[0.1, "ನಮಸ್ಕಾರ!"], [1.77, "ನಾನು ದೇವ್."], [3.6, "ಇಂದು ನಾನು ನಿಮಗೆ ಸುರಸಂಗಮ ಆ್ಯಪ್ ಬಳಸುವುದನ್ನು ಕಲಿಸುತ್ತೇನೆ."], [8.15, "ಮೇಲೆ ಇರುವ ಕನ್ನಡ ಬಟನ್ ಒತ್ತಿದರೆ, ಇಡೀ ಆ್ಯಪ್ ಕನ್ನಡದಲ್ಲಿ ಕಾಣುತ್ತದೆ."], [13.15, "ಹಾಡಲು ಪ್ರಾರಂಭಿಸಿ ಬಟನ್‌ನಿಂದ ನಿಮ್ಮ ಹಾಡು ಶುರುವಾಗುತ್ತದೆ."], [17.88, "ಕೆಳಗಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಖಪುಟ, ಫೀಡ್, ಹಾಡು, ಜೋಡಿ ಗಾಯನ, ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಮತ್ತು ಅಂತ್ಯಾಕ್ಷರಿ ಇವೆ."], [24.58, "ಬನ್ನಿ, ಶುರು ಮಾಡೋಣ!"]], "1": [[0.1, "ಮೊದಲು ಆ್ಯಪ್ ಅನ್ನು ನಿಮ್ಮ ಫೋನ್‌ಗೆ ಸೇರಿಸಿ."], [3.38, "ಮುಖಪುಟದಲ್ಲಿ ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ ಬಟನ್ ಒತ್ತಿ."], [7.05, "ಐಫೋನ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ ಒತ್ತಿ, ನಂತರ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ ಆರಿಸಿ."], [12.32, "ಈಗ ಸುರಸಂಗಮ ನಿಜವಾದ ಆ್ಯಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ."]], "2": [[0.1, "ಮೇಲಿನ ಮೂಲೆಯಲ್ಲಿರುವ ಪ್ರೊಫೈಲ್ ಐಕಾನ್ ಒತ್ತಿ."], [3.6, "ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ ಎಂಬ ಪರದೆ ತೆರೆಯುತ್ತದೆ."], [7.07, "ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ ಒತ್ತಿ ನಿಮ್ಮ ಫೋಟೋ ಹಾಕಿ."], [10.95, "ಅಥವಾ ಒಂದು ಮಜಾದ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ."], [14.67, "ಬೇಕಿದ್ದರೆ ನಾಲ್ಕು ಅಂಕಿಯ ಪಿನ್ ಇಡಿ."], [17.98, "ಕೊನೆಗೆ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ ಒತ್ತಿ."], [20.94, "ಇಡೀ ಕುಟುಂಬ ಒಂದೇ ಫೋನ್‌ನಲ್ಲಿ ತಮ್ಮ ತಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಹಾಡಬಹುದು."]], "3": [[0.1, "ಹಾಡನ್ನು ಎರಡು ರೀತಿಯಲ್ಲಿ ತರಬಹುದು."], [3.24, "ನಿಮ್ಮ ಫೋನಿನ ಹಾಡಿನ ಫೈಲ್ ಆರಿಸಿ."], [6.18, "ಅಥವಾ YouTube ಕರೋಕೆ ಆರಿಸಿ."], [8.98, "ಕರೋಕೆ ಹುಡುಕಿ ಒತ್ತಿ, ನಿಮಗೆ ಇಷ್ಟವಾದ ಕರೋಕೆ ವೀಡಿಯೋ ಹುಡುಕಿ."], [14.09, "ಅದರ ಲಿಂಕ್ ನಕಲಿಸಿ ಇಲ್ಲಿ ಅಂಟಿಸಿ."], [17.01, "ನಂತರ ತೆರೆಯಿರಿ ಒತ್ತಿ."], [19.54, "ವೀಡಿಯೋ ಪ್ಲೇ ಆಗದಿದ್ದರೆ ಬೇರೆ ಕರೋಕೆ ಆವೃತ್ತಿ ಪ್ರಯತ್ನಿಸಿ."]], "4": [[0.1, "ಹಾಡಿನಲ್ಲಿ ಗಾಯಕರ ಧ್ವನಿ ಇದ್ದರೆ, ಕರೋಕೆ ಮೋಡ್ ಆನ್ ಮಾಡಿ."], [4.24, "ಇನ್ನೂ ಉತ್ತಮ ಬೇಕಿದ್ದರೆ ಎಐ ಗಾಯನ ತೆಗೆಯುವಿಕೆ ಒತ್ತಿ."], [8.36, "ಇದು ಗಾಯಕರ ಧ್ವನಿಯನ್ನು ಮಾತ್ರ ತೆಗೆದು ಎಲ್ಲಾ ವಾದ್ಯಗಳನ್ನು ಉಳಿಸುತ್ತದೆ."], [13.26, "ಮೊದಲ ಬಾರಿ ನೂರ ಅರವತ್ತಾರು ಎಂಬಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ, ಆದ್ದರಿಂದ ವೈಫೈ ಬಳಸಿ."], [18.85, "ಕರಾಒಕೆ ಟ್ರ್ಯಾಕ್ ಉಳಿಸಿ ಒತ್ತಿ ಸಂಗೀತವನ್ನು ಫೋನಿಗೆ ಉಳಿಸಿಕೊಳ್ಳಿ."], [23.6, "ಶ್ರುತಿ ಬಟನ್‌ಗಳಿಂದ ಹಾಡಿನ ಶ್ರುತಿ ಏರಿಸಿ ಅಥವಾ ಇಳಿಸಿ."], [27.79, "ಅಭ್ಯಾಸಕ್ಕಾಗಿ ವೇಗವನ್ನು ನಿಧಾನ ಮಾಡಿ."]], "5": [[0.1, "ಸಾಹಿತ್ಯ ಹಾಕುವುದು ಕಡ್ಡಾಯವಲ್ಲ. ಬೇಕಿದ್ದರೆ ಇಲ್ಲಿ ಅಂಟಿಸಿ."], [4.43, "ಹಾಡು ನುಡಿಯುವಾಗ ಹೊಂದಿಸಲು ತಟ್ಟಿ ಒತ್ತಿ, ಪ್ರತಿ ಸಾಲನ್ನು ಹಾಡಿನೊಂದಿಗೆ ಜೋಡಿಸಿ."], [10.15, "ಕಷ್ಟದ ಸಾಲನ್ನು ತಟ್ಟಿ, ಈ ಸಾಲನ್ನು ಪುನರಾವರ್ತಿಸಿ ಒತ್ತಿದರೆ ಅದು ಮತ್ತೆ ಮತ್ತೆ ನುಡಿಯುತ್ತದೆ."]], "6": [[0.1, "ಈಗ ರೆಕಾರ್ಡ್ ಒತ್ತಿ."], [2.34, "ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ತಾನಾಗಿಯೇ ಆನ್ ಆಗುತ್ತವೆ."], [5.98, "ಹೆಡ್‌ಫೋನ್ ಇಲ್ಲದಿದ್ದರೆ ಹಾಡನ್ನು ಫೋನ್ ಸ್ಪೀಕರ್‌ನಲ್ಲಿ ಪ್ಲೇ ಮಾಡಿ, ಆಗ ಸಂಗೀತವೂ ರೆಕಾರ್ಡ್ ಆಗುತ್ತದೆ."], [12.62, "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ನಾನು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿದ್ದೇನೆ ಆನ್ ಮಾಡಿ."], [17.02, "ನಿಮ್ಮ ಧ್ವನಿ ಸ್ಟುಡಿಯೋದಂತೆ ಸ್ಪಷ್ಟವಾಗಿರುತ್ತದೆ."], [20.82, "ಹಾಡುವಾಗ ಶ್ರುತಿ ರೇಖೆ ನಿಮ್ಮ ಸ್ವರವನ್ನು ತೋರಿಸುತ್ತದೆ."], [24.98, "ಮುಗಿದ ಮೇಲೆ ನಿಲ್ಲಿಸಿ ಒತ್ತಿ."]], "7": [[0.1, "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ ನಿಮ್ಮನ್ನು ಕ್ಯಾಮೆರಾದಿಂದ ಬೇರ್ಪಡಿಸಿ ಸುಂದರ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ."], [5.98, "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ ಆನ್ ಮಾಡಿದರೆ ವೇದಿಕೆ ಸಂಗೀತದ ತಾಳಕ್ಕೆ ಕುಣಿಯುತ್ತದೆ."], [11.47, "ನೋಟದಲ್ಲಿ ಸೌಂದರ್ಯ, ಪ್ರಕಾಶ ಮತ್ತು ಬಣ್ಣದ ಛಾಯೆ ಸೇರಿಸಿ."], [16.17, "ಇದು ನಿಮ್ಮ ಕ್ಯಾಮೆರಾಗೆ ಮಾತ್ರ, ಸಾಹಿತ್ಯಕ್ಕೆ ಅಲ್ಲ. ಕ್ಯಾಮೆರಾ ಬೇಡವಾದರೆ ಆಡಿಯೋ ಮಾತ್ರ ಆರಿಸಿ."], [22.62, "ಶೀರ್ಷಿಕೆ ಕಾರ್ಡ್ ವೀಡಿಯೋಗೆ ಮೂರು ಸೆಕೆಂಡ್ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಎರಡು ಸೆಕೆಂಡ್ ಸಮಾಪನ ಸೇರಿಸುತ್ತದೆ."]], "8": [[0.1, "ಹಾಡುವಾಗಲೇ ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ಅನುರಣನ ಬದಲಿಸಬಹುದು."], [4.51, "ಮೈಕ್ ಧ್ವನಿಮಟ್ಟದಿಂದ ನಿಮ್ಮ ಧ್ವನಿ ಜೋರು ಅಥವಾ ಮೆಲ್ಲಗೆ ಮಾಡಿ."], [8.94, "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ನನ್ನ ಧ್ವನಿ ಕೇಳಿಸಲಿ ಆನ್ ಮಾಡಿ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ನೀವೇ ಕೇಳಿ."], [14.73, "ಧ್ವನಿ ಸಮಯದಿಂದ ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತದ ತಾಳಮೇಳ ಸರಿಪಡಿಸಿ."], [19.41, "ಶಬ್ದದ ಕೋಣೆಯಲ್ಲಿ ಮಾತ್ರ ಶಬ್ದ ಕಡಿತ ಆನ್ ಮಾಡಿ."]], "9": [[0.1, "ರೆಕಾರ್ಡಿಂಗ್ ಆದ ಮೇಲೆ ಸ್ಟುಡಿಯೋ ತೆರೆಯಿರಿ."], [3.49, "ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಉತ್ತಮ ಧ್ವನಿ ಒತ್ತಿದ ತಕ್ಷಣ ನಿಮ್ಮ ಧ್ವನಿ ಸುಂದರವಾಗುತ್ತದೆ."], [8.74, "ಆಟೋ ಟ್ಯೂನ್ ತಪ್ಪಿದ ಸ್ವರಗಳನ್ನು ಸರಿಯಾದ ಸ್ವರಕ್ಕೆ ಎಳೆಯುತ್ತದೆ."], [13.37, "ರೀಲ್ಸ್, ಸ್ಟೇಟಸ್ ಅಥವಾ ಯೂಟ್ಯೂಬ್‌ಗೆ ತಕ್ಕ ಆಕಾರ ಆರಿಸಿ."], [17.57, "ಕೊನೆಗೆ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ ಒತ್ತಿ."]], "10": [[0.1, "ಸ್ವರ ಶ್ರುತಿಯಿಂದ ಇಡೀ ಧ್ವನಿಯನ್ನು ಅರ್ಧಸ್ವರಗಳಲ್ಲಿ ಏರಿಸಿ ಇಳಿಸಿ."], [4.97, "ಡಬ್ಲರ್ ಧ್ವನಿಯನ್ನು ತುಂಬು ತುಂಬಾಗಿ ಮಾಡುತ್ತದೆ."], [8.61, "ಧ್ವನಿಗುಣದಲ್ಲಿ ಸಹಜ, ಬೆಚ್ಚಗೆ, ಪ್ರಖರ, ಸ್ಟುಡಿಯೋ ಅಥವಾ ಹಳೆಯ ಸಿನಿಮಾ ಆರಿಸಿ."], [14.4, "ಸ್ವಚ್ಛಗೊಳಿಸಿ ವಿಭಾಗದಲ್ಲಿ ಸೀಳು ಮತ್ತು ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದು, ಹೊಳಪು ಸೇರಿಸಿ."], [20.15, "ಆಟೋ ಮಿಕ್ಸ್ ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತವನ್ನು ಸಮತೋಲನ ಮಾಡುತ್ತದೆ."]], "11": [[0.1, "ನಿಮ್ಮ ಹಾಡನ್ನು ಸುರಸಂಗಮಕ್ಕೆ ಪೋಸ್ಟ್ ಮಾಡಿ."], [3.41, "ಯಾರು ನೋಡಬಹುದು ಎಂದು ಆರಿಸಿ: ಎಲ್ಲರೂ, ಸ್ನೇಹಿತರು ಮಾತ್ರ, ಅಥವಾ ನೀವು ಮಾತ್ರ. ಉಳಿಸಿ ಒತ್ತಿ ವೀಡಿಯೋವನ್ನು ಫೋನಿಗೆ ಉಳಿಸಿ."], [12.01, "ಅಥವಾ ನೇರವಾಗಿ ವಾಟ್ಸಾಪ್‌ಗೆ ಕಳುಹಿಸಿ."], [15.42, "ಇಷ್ಟವಾಗದಿದ್ದರೆ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ."]], "12": [[0.1, "ಗೂಗಲ್ ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ ಒತ್ತಿ ಸೈನ್ ಇನ್ ಮಾಡಿ."], [4.13, "ಅಥವಾ ಇಮೇಲ್ ಹಾಕಿ, ಲಿಂಕ್ ಇಮೇಲ್ ಮಾಡಿ ಒತ್ತಿ."], [7.91, "ಸ್ನೇಹಿತರು ವಿಭಾಗದಲ್ಲಿ ಗಾಯಕರನ್ನು ಹುಡುಕಿ, ವಿನಂತಿ ಕಳುಹಿಸಿ ಮತ್ತು ಸ್ವೀಕರಿಸಿ."], [13.68, "ನನ್ನ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಹೆಸರು, ನಿಮ್ಮ ಬಗ್ಗೆ ಬರೆಯಿರಿ, ಯಾರು ನೋಡಬಹುದು ಎಂದೂ ಆರಿಸಿ."], [19.24, "ಫೀಡ್‌ನಲ್ಲಿ ಎಲ್ಲರ ಹಾಡುಗಳಿಗೆ ಲೈಕ್ ಮತ್ತು ಕಾಮೆಂಟ್ ಮಾಡಿ, ಇನ್ನಷ್ಟು ತೋರಿಸಿ ಒತ್ತಿ ಇನ್ನೂ ನೋಡಿ."]], "13": [[0.1, "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಟ್ಯಾಬ್ ಒತ್ತಿ."], [2.7, "ಇಲ್ಲಿ ಈ ಅವಧಿಯ ನಿಮ್ಮ ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಸಿಗುತ್ತವೆ."], [6.78, "ಇವು ತಾತ್ಕಾಲಿಕ ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ, ಹಾಗಾಗಿ ಟ್ಯಾಬ್ ಮುಚ್ಚುವ ಮೊದಲು ಉಳಿಸಿ ಅಥವಾ ಪೋಸ್ಟ್ ಮಾಡಿ."]], "14": [[0.1, "ಸ್ನೇಹಿತರ ಜೊತೆ ಹಾಡಬೇಕೇ?"], [2.92, "ಜೋಡಿ ಗಾಯನ ತೆರೆಯಿರಿ."], [5.46, "ಪರದೆಯನ್ನು ಅಕ್ಕಪಕ್ಕ ಅಥವಾ ಮೇಲೆ ಮತ್ತು ಕೆಳಗೆ ಹಂಚಬಹುದು."], [9.93, "ಮೊದಲನೆಯವರು ಭಾಗ ಎ, ಜೋಡಿ ಗಾಯನ ಶುರುಮಾಡಿ ಒತ್ತಿ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಾರೆ."], [15.08, "ಎರಡನೆಯವರು ಆ ವೀಡಿಯೋ ತೆರೆದು, ಭಾಗ ಬಿ, ಜೋಡಿ ಗಾಯನಕ್ಕೆ ಸೇರಿ ಒತ್ತಿ ಹಾಡುತ್ತಾರೆ."], [20.82, "ಸಮಯ ಸರಿ ಇಲ್ಲದಿದ್ದರೆ ಹೊಂದಿಸಿ ಸ್ಲೈಡರ್ ಬಳಸಿ."]], "15": [[0.1, "ಈಗ ನನ್ನ ಮೆಚ್ಚಿನದು, ಅಂತ್ಯಾಕ್ಷರಿ!"], [3.19, "ಎರಡು, ಮೂರು ಅಥವಾ ನಾಲ್ಕು ತಂಡಗಳನ್ನು ಮಾಡಿ."], [6.73, "ಸರದಿಯ ಸಮಯ ಮೂವತ್ತು, ನಲವತ್ತೈದು ಅಥವಾ ಅರವತ್ತು ಸೆಕೆಂಡ್ ಇಡಿ."], [11.44, "ಅಕ್ಷರಗಳನ್ನು ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಆರಿಸಿ."], [15.57, "ತಿರುಗಿಸಿ ಒತ್ತಿ, ಬಂದ ಅಕ್ಷರದಿಂದ ಹಾಡು ಹಾಡಿ."], [19.48, "ಹಾಡಿದರೆ ಹಾಡಿದರು ಒತ್ತಿ."], [22.23, "ಇಲ್ಲದಿದ್ದರೆ ಬಿಟ್ಟರು ಒತ್ತಿ."], [24.9, "ಪ್ರತಿ ಐದನೇ ಸರದಿಯಲ್ಲಿ ಅಚ್ಚರಿಯ ಸುತ್ತು ಬರುತ್ತದೆ!"]], "16": [[0.1, "ಆ್ಯಪ್ ನಡೆಸುವವರಿಗೆ ನಿರ್ವಾಹಕ ಫಲಕ ಇದೆ, ಅದು ಪಿನ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ."], [5.38, "ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಬಹುದು."], [9.13, "ಗರಿಷ್ಠ ರೆಕಾರ್ಡಿಂಗ್ ಅವಧಿ ಮೂರು, ಐದು ಅಥವಾ ಹತ್ತು ನಿಮಿಷ ಇಡಬಹುದು."], [14.37, "ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಬೇಕಾದಾಗ ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ."], [18.8, "ಈಗ ಈ ಫಲಕ ಈ ಫೋನ್ ಅನ್ನು ಮಾತ್ರ ನಿರ್ವಹಿಸುತ್ತದೆ."]], "17": [[0.1, "ಇಷ್ಟೇ!"], [1.64, "ಒಂದು ಮುಖ್ಯ ವಿಷಯ, ಸುರಸಂಗಮ ಇನ್ನೂ ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿದೆ, ಅದರ ವೈಶಿಷ್ಟ್ಯಗಳು ದಿನದಿನಕ್ಕೆ ಉತ್ತಮವಾಗುತ್ತಿವೆ."], [8.76, "ಆದ್ದರಿಂದ ನಮಗೆ ನಿಮ್ಮ ಅಮೂಲ್ಯ ಸಲಹೆಗಳು ಬೇಕು."], [12.74, "ಏನು ಇಷ್ಟವಾಯಿತು, ಏನು ಕಷ್ಟವಾಯಿತು, ಯಾವ ಹೊಸ ವೈಶಿಷ್ಟ್ಯ ಬೇಕು, ಖಂಡಿತ ತಿಳಿಸಿ."], [19.36, "ಸಲಹೆ ಕಳುಹಿಸಿ ಬಟನ್ ಒತ್ತಿ."], [22.28, "ಈಗ ಸುರಸಂಗಮ ತೆರೆಯಿರಿ, ನಿಮ್ಮ ಮೊದಲ ಹಾಡು ಹಾಡಿ, ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರನ್ನೂ ಕರೆಯಿರಿ."], [28.52, "ಧನ್ಯವಾದಗಳು!"]]}</script>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var read = function (id) { try { return JSON.parse($(id).textContent); } catch (e) { return null; } };
+        var C = read("chapters-data") || [], M = read("meta-data") || {};
+        var A = [].slice.call(document.querySelectorAll("audio.x-aud"));
+        var ch = 0, si = -1, starts = [], playing = false, fbTimer = null, fbT = 0;
+        var len = function (s) { return String(s || "").replace(/\s+/g, "").length || 1; };
+        function cum(a) { var o = [0]; for (var i = 0; i < a.length; i++) o.push(o[i] + a[i]); return o; }
+        function calcStarts(i) {
+          var s = C[i].sents, m = M[i] || M[String(i)] || [], dur = A[i] && isFinite(A[i].duration) ? A[i].duration : 0;
+          if (m.length === s.length) return m.map(function (x) { return x[0]; });
+          var sc = cum(s.map(function (x) { return len(x[0]); })), st = sc[sc.length - 1];
+          if (!m.length) { var d = dur || st * 0.12; return sc.slice(0, -1).map(function (c) { return (c / st) * d; }); }
+          var mc = cum(m.map(function (x) { return len(x[1]); })), mt = mc[mc.length - 1];
+          var P = m.map(function (x, k) { return [mc[k] / mt, x[0]]; });
+          var last = m[m.length - 1][0];
+          P.push([1, Math.max(dur, last + 1.5)]);
+          return sc.slice(0, -1).map(function (c) {
+            var q = c / st;
+            for (var k = 1; k < P.length; k++) if (q <= P[k][0]) {
+              var a = P[k - 1], b = P[k], f = b[0] === a[0] ? 0 : (q - a[0]) / (b[0] - a[0]);
+              return a[1] + f * (b[1] - a[1]);
+            }
+            return P[P.length - 1][1];
+          });
+        }
+        function buildChips() {
+          C.forEach(function (c, i) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "x-chip"; b.textContent = (i + 1) + ". " + c.title;
+            b.onclick = function () { go(i, playing); };
+            $("chips").appendChild(b);
+          });
+        }
+        function render() {
+          var c = C[ch], sc = $("screen");
+          sc.innerHTML = '<p class="x-apptitle"><b>ಸುರಸಂಗಮ</b></p>';
+          c.screen.forEach(function (e) {
+            var d = document.createElement("div");
+            d.className = "x-el x-k-" + e.kind; d.dataset.id = e.id; d.textContent = e.label;
+            sc.appendChild(d);
+          });
+          var p = document.createElement("span"); p.className = "x-ptr"; p.id = "ptr"; p.textContent = "👆"; p.setAttribute("aria-hidden", "true");
+          sc.appendChild(p);
+          $("ctitle").textContent = (ch + 1) + " / " + C.length + " · " + c.title;
+          $("sents").innerHTML = "";
+          c.sents.forEach(function (s) { var li = document.createElement("li"); li.textContent = s[0]; $("sents").appendChild(li); });
+          [].forEach.call($("chips").children, function (b, i) {
+            b.classList.toggle("is-on", i === ch);
+            if (i === ch) b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+          });
+          $("prev").disabled = ch === 0; $("next").disabled = ch === C.length - 1;
+          $("bye").classList.toggle("is-on", ch === C.length - 1);
+          $("count").textContent = (ch + 1) + "/" + C.length;
+          $("bar").style.width = "0";
+          starts = calcStarts(ch); si = -1; setSent(0);
+        }
+        function setSent(i) {
+          if (i === si) return; si = i;
+          var lis = $("sents").children, tgt = C[ch].sents[i] ? C[ch].sents[i][1] : null;
+          [].forEach.call(lis, function (li, k) { li.classList.toggle("is-on", k === i); });
+          var ptr = $("ptr"), el = null;
+          [].forEach.call($("screen").querySelectorAll(".x-el"), function (e) { var on = !!tgt && e.dataset.id === tgt; e.classList.toggle("is-on", on); if (on) el = e; });
+          if (el) {
+            ptr.style.transform = "translate(" + Math.min(el.offsetLeft + el.offsetWidth * 0.7, $("screen").clientWidth - 36) + "px," + (el.offsetTop + el.offsetHeight * 0.5) + "px)";
+            ptr.classList.add("is-on");
+          } else ptr.classList.remove("is-on");
+        }
+        function sentAt(t) { var i = 0; for (var k = 0; k < starts.length; k++) if (t >= starts[k] - 0.05) i = k; return i; }
+        function setPlaying(v) {
+          playing = v; $("play").textContent = v ? "⏸ ವಿರಾಮ" : "▶ ಕೇಳಿ";
+          $("dev").classList.toggle("is-talk", v);
+        }
+        function stopAll() { A.forEach(function (a) { a.pause(); }); clearInterval(fbTimer); fbTimer = null; }
+        function fallback() {
+          clearInterval(fbTimer); var end = starts.length ? starts[starts.length - 1] + 4 : 4;
+          fbTimer = setInterval(function () {
+            fbT += 0.25; setSent(sentAt(fbT)); $("bar").style.width = Math.min(100, (fbT / end) * 100) + "%";
+            if (fbT >= end) { clearInterval(fbTimer); fbTimer = null; ended(); }
+          }, 250);
+        }
+        function play() {
+          var a = A[ch]; setPlaying(true); fbT = 0;
+          if (!a) return fallback();
+          var p = a.play(); if (p && p.catch) p.catch(function () { if (playing) fallback(); });
+        }
+        function pause() { stopAll(); setPlaying(false); }
+        function go(i, autoplay) {
+          stopAll(); if (A[ch]) A[ch].currentTime = 0;
+          ch = Math.max(0, Math.min(C.length - 1, i)); render();
+          if (autoplay) { if (A[ch]) A[ch].currentTime = 0; play(); } else setPlaying(false);
+        }
+        function ended() { if (ch < C.length - 1) go(ch + 1, true); else { setPlaying(false); setSent(C[ch].sents.length - 1); } }
+        A.forEach(function (a, i) {
+          a.addEventListener("loadedmetadata", function () { if (i === ch) starts = calcStarts(ch); });
+          a.addEventListener("timeupdate", function () {
+            if (i !== ch) return; setSent(sentAt(a.currentTime));
+            if (a.duration) $("bar").style.width = (a.currentTime / a.duration) * 100 + "%";
+          });
+          a.addEventListener("ended", function () { if (i === ch) ended(); });
+          a.addEventListener("error", function () { if (i === ch && playing && !fbTimer) fallback(); });
+        });
+        $("play").onclick = function () { playing ? pause() : play(); };
+        $("prev").onclick = function () { go(ch - 1, playing); };
+        $("next").onclick = function () { go(ch + 1, playing); };
+        window.addEventListener("resize", function () { var s = si; si = -1; setSent(s < 0 ? 0 : s); });
+        if (C.length) { buildChips(); render(); }
+      })();
+    </script>
+  </body>
+</html>
